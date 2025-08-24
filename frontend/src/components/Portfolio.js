@@ -54,7 +54,28 @@ const Portfolio = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-page flex items-center justify-center">
-        <div className="text-lime-400 text-xl">Loading portfolio...</div>
+        <div className="text-center">
+          <div className="loading-spinner mx-auto mb-4"></div>
+          <div className="text-lime-400 text-xl">Loading portfolio...</div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-page flex items-center justify-center">
+        <div className="text-center max-w-md mx-auto px-6">
+          <div className="text-red-400 text-6xl mb-4">⚠️</div>
+          <h2 className="text-lime-400 text-2xl font-bold mb-4">Oops! Something went wrong</h2>
+          <p className="text-gray-300 mb-8">{error}</p>
+          <button
+            onClick={() => window.location.reload()}
+            className="btn-primary bg-lime-400 text-black px-8 py-3 rounded-full font-semibold hover:bg-lime-300 transition-all duration-300"
+          >
+            Try Again
+          </button>
+        </div>
       </div>
     );
   }
