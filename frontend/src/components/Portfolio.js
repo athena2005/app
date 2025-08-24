@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { portfolioData } from "./mock";
+import axios from "axios";
 import Header from "./Header";
 import Hero from "./Hero";
 import About from "./About";
@@ -10,23 +10,46 @@ import Education from "./Education";
 import Certifications from "./Certifications";
 import Contact from "./Contact";
 import Footer from "./Footer";
+import { useToast } from "../hooks/use-toast";
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const Portfolio = () => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const { toast } = useToast();
 
   useEffect(() => {
-    // Simulate API call with mock data
     const loadData = async () => {
       setLoading(true);
-      // Simulate network delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      setData(portfolioData);
-      setLoading(false);
+      setError(null);
+      
+      try {
+        const response = await axios.get(`${API}/portfolio`);
+        
+        if (response.data.success) {
+          setData(response.data.data);
+        } else {
+          throw new Error('Failed to load portfolio data');
+        }
+      } catch (err) {
+        console.error('Error loading portfolio data:', err);
+        setError('Failed to load portfolio data. Please try refreshing the page.');
+        
+        toast({
+          title: "Error Loading Data",
+          description: "Failed to load portfolio data. Please check your connection and try again.",
+          variant: "destructive"
+        });
+      } finally {
+        setLoading(false);
+      }
     };
 
     loadData();
-  }, []);
+  }, [toast]);
 
   if (loading) {
     return (
