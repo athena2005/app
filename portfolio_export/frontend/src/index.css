@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+        "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
+        "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+        monospace;
+}
+
+@layer base {
+  :root {
+        --background: 26 28 27; /* #1a1c1b */
+        --foreground: 85 93 86; /* #555d56 */
+        --card: 48 47 44; /* #302f2c */
+        --card-foreground: 223 253 6; /* #d9fb06 */
+        --popover: 26 28 27; /* #1a1c1b */
+        --popover-foreground: 223 253 6; /* #d9fb06 */
+        --primary: 223 253 6; /* #d9fb06 */
+        --primary-foreground: 26 28 27; /* #1a1c1b */
+        --secondary: 63 72 22; /* #3f4816 */
+        --secondary-foreground: 223 253 6; /* #d9fb06 */
+        --muted: 48 47 44; /* #302f2c */
+        --muted-foreground: 136 134 128; /* #888680 */
+        --accent: 63 72 22; /* #3f4816 */
+        --accent-foreground: 223 253 6; /* #d9fb06 */
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 63 72 22; /* #3f4816 */
+        --input: 48 47 44; /* #302f2c */
+        --ring: 223 253 6; /* #d9fb06 */
+        --chart-1: 84 100% 51%; /* lime-400 */
+        --chart-2: 173 58% 39%;
+        --chart-3: 197 37% 24%;
+        --chart-4: 43 74% 66%;
+        --chart-5: 27 87% 67%;
+        --radius: 0.5rem;
+    }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+}
+
+/* Custom utility classes for the portfolio */
+@layer utilities {
+  .bg-page {
+    background-color: hsl(26 28 27); /* #1a1c1b */
+  }
+  
+  .bg-card {
+    background-color: hsl(48 47 44); /* #302f2c */
+  }
+  
+  .bg-olive-dark {
+    background-color: hsl(63 72 22); /* #3f4816 */
+  }
+  
+  .text-lime-400 {
+    color: hsl(84 100% 51%); /* #d9fb06 */
+  }
+  
+  .text-lime-300 {
+    color: hsl(84 100% 61%); /* lighter lime */
+  }
+  
+  .border-border-medium {
+    border-color: hsl(63 72 22); /* #3f4816 */
+  }
+  
+  .border-border-light {
+    border-color: hsla(63 72 22 / 0.5);
+  }
+}
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
