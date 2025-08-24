@@ -1,0 +1,135 @@
+{
+  "total_tests": 7,
+  "passed": 5,
+  "failed": 2,
+  "errors": 0,
+  "success_rate": 71.42857142857143,
+  "test_results": [
+    {
+      "test": "Health Check",
+      "status": "PASS",
+      "details": "API is running and healthy",
+      "timestamp": "2025-08-24T10:56:44.067731",
+      "response_data": {
+        "message": "Portfolio API is running!",
+        "status": "healthy"
+      }
+    },
+    {
+      "test": "Portfolio GET",
+      "status": "PASS",
+      "details": "All portfolio sections verified successfully. Found 3 projects, 2 experiences, 2 education entries",
+      "timestamp": "2025-08-24T10:56:44.076752",
+      "response_data": null
+    },
+    {
+      "test": "Contact POST Valid",
+      "status": "PASS",
+      "details": "Contact message created successfully with ID: 42759979-acb8-44a0-bde8-9f1dfb936969",
+      "timestamp": "2025-08-24T10:56:44.133768",
+      "response_data": {
+        "success": true,
+        "message": "Message sent successfully! I'll get back to you soon.",
+        "data": {
+          "id": "42759979-acb8-44a0-bde8-9f1dfb936969",
+          "status": "received"
+        }
+      }
+    },
+    {
+      "test": "Contact Validation (name)",
+      "status": "FAIL",
+      "details": "Expected 400, got 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"name\"],\"msg\":\"Field required\",\"input\":{\"email\":\"test@example.com\",\"subject\":\"Test\",\"message\":\"Test\"},\"url\":\"https://errors.pydantic.dev/2.11/v/missing\"}]}",
+      "timestamp": "2025-08-24T10:56:44.140948",
+      "response_data": null
+    },
+    {
+      "test": "Contact Validation (email)",
+      "status": "FAIL",
+      "details": "Expected 400, got 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"email\"],\"msg\":\"Field required\",\"input\":{\"name\":\"Test User\",\"subject\":\"Test\",\"message\":\"Test\"},\"url\":\"https://errors.pydantic.dev/2.11/v/missing\"}]}",
+      "timestamp": "2025-08-24T10:56:44.146911",
+      "response_data": null
+    },
+    {
+      "test": "Contact Validation (subject)",
+      "status": "FAIL",
+      "details": "Expected 400, got 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"subject\"],\"msg\":\"Field required\",\"input\":{\"name\":\"Test User\",\"email\":\"test@example.com\",\"message\":\"Test\"},\"url\":\"https://errors.pydantic.dev/2.11/v/missing\"}]}",
+      "timestamp": "2025-08-24T10:56:44.192967",
+      "response_data": null
+    },
+    {
+      "test": "Contact Validation (message)",
+      "status": "FAIL",
+      "details": "Expected 400, got 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"message\"],\"msg\":\"Field required\",\"input\":{\"name\":\"Test User\",\"email\":\"test@example.com\",\"subject\":\"Test\"},\"url\":\"https://errors.pydantic.dev/2.11/v/missing\"}]}",
+      "timestamp": "2025-08-24T10:56:44.198024",
+      "response_data": null
+    },
+    {
+      "test": "Contact Validation (name (empty))",
+      "status": "PASS",
+      "details": "Correctly rejected request missing name (empty)",
+      "timestamp": "2025-08-24T10:56:44.243606",
+      "response_data": {
+        "detail": "Name is required"
+      }
+    },
+    {
+      "test": "Contact Validation (email (empty))",
+      "status": "PASS",
+      "details": "Correctly rejected request missing email (empty)",
+      "timestamp": "2025-08-24T10:56:44.248554",
+      "response_data": {
+        "detail": "Email is required"
+      }
+    },
+    {
+      "test": "Contact Messages Admin",
+      "status": "PASS",
+      "details": "Retrieved 1 messages, counts: {'total': 1, 'unread': 1, 'read': 0}",
+      "timestamp": "2025-08-24T10:56:44.297600",
+      "response_data": {
+        "success": true,
+        "data": {
+          "messages": [
+            {
+              "id": "42759979-acb8-44a0-bde8-9f1dfb936969",
+              "name": "John Smith",
+              "email": "john.smith@example.com",
+              "subject": "Collaboration Opportunity",
+              "message": "Hi Madhav, I'm interested in discussing a potential collaboration on a React project. Your portfolio looks impressive!",
+              "status": "unread",
+              "createdAt": "2025-08-24T10:56:44.080000",
+              "updatedAt": "2025-08-24T10:56:44.080000"
+            }
+          ],
+          "counts": {
+            "total": 1,
+            "unread": 1,
+            "read": 0
+          }
+        }
+      }
+    },
+    {
+      "test": "Contact Stats",
+      "status": "PASS",
+      "details": "Stats retrieved successfully: {'total': 1, 'unread': 1, 'read': 0}",
+      "timestamp": "2025-08-24T10:56:44.305136",
+      "response_data": {
+        "success": true,
+        "data": {
+          "total": 1,
+          "unread": 1,
+          "read": 0
+        }
+      }
+    },
+    {
+      "test": "CORS Headers",
+      "status": "FAIL",
+      "details": "Missing or incorrect CORS headers: ['Access-Control-Allow-Origin', 'Access-Control-Allow-Methods', 'Access-Control-Allow-Headers']",
+      "timestamp": "2025-08-24T10:56:44.350539",
+      "response_data": null
+    }
+  ]
+}
