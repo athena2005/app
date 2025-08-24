@@ -27,16 +27,40 @@ const Contact = ({ data }) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    try {
+      // Validate form data
+      if (!formData.name.trim() || !formData.email.trim() || !formData.subject.trim() || !formData.message.trim()) {
+        throw new Error('Please fill in all required fields');
+      }
 
-    toast({
-      title: "Message Sent!",
-      description: "Thank you for reaching out. I'll get back to you soon!",
-    });
+      // Submit to backend API
+      const response = await axios.post(`${API}/contact`, formData);
 
-    setFormData({ name: '', email: '', subject: '', message: '' });
-    setIsSubmitting(false);
+      if (response.data.success) {
+        toast({
+          title: "Message Sent!",
+          description: response.data.message || "Thank you for reaching out. I'll get back to you soon!",
+        });
+
+        // Reset form
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      } else {
+        throw new Error(response.data.error || 'Failed to send message');
+      }
+
+    } catch (error) {
+      console.error('Error sending message:', error);
+      
+      const errorMessage = error.response?.data?.detail || error.message || 'Failed to send message. Please try again.';
+      
+      toast({
+        title: "Error Sending Message",
+        description: errorMessage,
+        variant: "destructive"
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
